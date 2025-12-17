@@ -1,10 +1,8 @@
 import type { Message } from '../types';
 
-// Simulated network delay (500-1000ms)
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 const randomDelay = () => delay(500 + Math.random() * 500);
 
-// Mock data - initial messages
 const mockMessages: Message[] = [
   {
     id: '1',
@@ -43,22 +41,13 @@ const mockMessages: Message[] = [
   },
 ];
 
-// In-memory storage (simulates database)
 const messages = [...mockMessages];
 
-/**
- * Fetches all messages from the "server"
- * Simulates network delay
- */
 export async function fetchMessages(): Promise<Message[]> {
   await randomDelay();
   return [...messages];
 }
 
-/**
- * Sends a new message to the "server"
- * Returns the created message with server-generated ID
- */
 export async function sendMessage(text: string): Promise<Message> {
   await randomDelay();
   
@@ -74,10 +63,6 @@ export async function sendMessage(text: string): Promise<Message> {
   return newMessage;
 }
 
-/**
- * Deletes a message by ID
- * Returns true if successful
- */
 export async function deleteMessage(id: string): Promise<boolean> {
   await randomDelay();
   
@@ -89,8 +74,4 @@ export async function deleteMessage(id: string): Promise<boolean> {
   return false;
 }
 
-/**
- * Current user ID (for determining which messages belong to "you")
- */
 export const CURRENT_USER_ID = 'user-1';
-

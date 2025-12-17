@@ -23,14 +23,8 @@ function MessageItem({ message, onDelete }: MessageItemProps) {
       <div className="message-content">
         <p>{message.text}</p>
       </div>
-      {/* 
-        TODO (Task 4): Add delete button here
-        - Only show for own messages (isOwnMessage)
-        - Call onDelete(message.id) when clicked
-      */}
     </div>
   );
 }
 
 export default MessageItem;
-

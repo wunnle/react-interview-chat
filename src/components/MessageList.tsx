@@ -7,8 +7,6 @@ interface MessageListProps {
 }
 
 function MessageList({ messages, onDeleteMessage }: MessageListProps) {
-  // BUG #1: Using index as key instead of unique ID
-  // BUG #2: Missing key prop entirely in some cases
   return (
     <div className="message-list">
       {messages.map((message, index) => (
@@ -25,4 +23,3 @@ function MessageList({ messages, onDeleteMessage }: MessageListProps) {
 }
 
 export default MessageList;
-
